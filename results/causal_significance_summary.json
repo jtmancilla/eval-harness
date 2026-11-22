@@ -1,0 +1,136 @@
+{
+  "parameters": {
+    "alpha": 0.01,
+    "bootstrap_resamples": 10000,
+    "seed": 42,
+    "directional_hypothesis": "high_minus_low_greater_than_zero",
+    "bootstrap_p_value_correction": "add_one",
+    "pooled_analysis_role": "secondary"
+  },
+  "pairing_coverage": {
+    "stratified": {
+      "dataset": "stratified",
+      "total_scenarios": 825,
+      "paired_scenarios": 774,
+      "excluded_scenarios": 51
+    },
+    "live_5k": {
+      "dataset": "live_5k",
+      "total_scenarios": 825,
+      "paired_scenarios": 774,
+      "excluded_scenarios": 51
+    }
+  },
+  "paired_significance": {
+    "stratified": {
+      "dataset": "stratified",
+      "n_scenarios": 825,
+      "n_pairs": 774,
+      "excluded_scenarios": 51,
+      "mean_low": 0.3059,
+      "mean_high": 0.3655,
+      "mean_delta": 0.0596,
+      "pct_increase": 19.5,
+      "wilcoxon_stat": 21213.5,
+      "wilcoxon_p_greater": 0.008340330751554492,
+      "wilcoxon_p_twosided": 0.016680661503108984,
+      "rank_biserial_r": 0.1683,
+      "t_stat": 3.4175,
+      "t_pvalue": 0.000664975335292148,
+      "boot_ci_95": [
+        0.0265,
+        0.095
+      ],
+      "boot_ci_99": [
+        0.0161,
+        0.1051
+      ],
+      "boot_p_value": 0.0005999400059994001,
+      "alpha": 0.01,
+      "bootstrap_resamples": 10000,
+      "seed": 42,
+      "significant_one_sided": true,
+      "significant_two_sided": false
+    },
+    "live_5k": {
+      "dataset": "live_5k",
+      "n_scenarios": 825,
+      "n_pairs": 774,
+      "excluded_scenarios": 51,
+      "mean_low": 0.1869,
+      "mean_high": 0.2417,
+      "mean_delta": 0.0548,
+      "pct_increase": 29.32,
+      "wilcoxon_stat": 19518.5,
+      "wilcoxon_p_greater": 0.0006439170871308311,
+      "wilcoxon_p_twosided": 0.0012878341742616622,
+      "rank_biserial_r": 0.2343,
+      "t_stat": 3.3558,
+      "t_pvalue": 0.0008299479319709575,
+      "boot_ci_95": [
+        0.0228,
+        0.0877
+      ],
+      "boot_ci_99": [
+        0.0136,
+        0.0983
+      ],
+      "boot_p_value": 0.00039996000399960006,
+      "alpha": 0.01,
+      "bootstrap_resamples": 10000,
+      "seed": 42,
+      "significant_one_sided": true,
+      "significant_two_sided": true
+    },
+    "pooled": {
+      "dataset": "pooled_combined",
+      "n_scenarios": 1650,
+      "n_pairs": 1548,
+      "excluded_scenarios": 102,
+      "mean_low": 0.2464,
+      "mean_high": 0.3036,
+      "mean_delta": 0.0572,
+      "pct_increase": 23.22,
+      "wilcoxon_stat": 81218.0,
+      "wilcoxon_p_greater": 4.151239526045345e-05,
+      "wilcoxon_p_twosided": 8.30247905209069e-05,
+      "rank_biserial_r": 0.1991,
+      "t_stat": 4.7898,
+      "t_pvalue": 1.8295317099823828e-06,
+      "boot_ci_95": [
+        0.0343,
+        0.0814
+      ],
+      "boot_ci_99": [
+        0.0269,
+        0.0884
+      ],
+      "boot_p_value": 9.999000099990002e-05,
+      "alpha": 0.01,
+      "bootstrap_resamples": 10000,
+      "seed": 42,
+      "significant_one_sided": true,
+      "significant_two_sided": true
+    }
+  },
+  "factual_anchoring": {
+    "stratified": {
+      "dataset": "stratified",
+      "total_valid_l3": 2360,
+      "delta_threshold": 0.1,
+      "perturbed_scenarios_count": 1490,
+      "anchored_count": 552,
+      "cohort_anchoring_pct": 23.39,
+      "perturbed_anchoring_pct": 37.05
+    },
+    "live_5k": {
+      "dataset": "live_5k",
+      "total_valid_l3": 2365,
+      "delta_threshold": 0.1,
+      "perturbed_scenarios_count": 1459,
+      "anchored_count": 303,
+      "cohort_anchoring_pct": 12.81,
+      "perturbed_anchoring_pct": 20.77
+    }
+  }
+}

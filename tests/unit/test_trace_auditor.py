@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from src.eval.trace_auditor import BatchTraceAuditor
+from src.eval.trace_auditor import BatchTraceAuditor, wilson_interval
 
 
 def create_simulated_batch_output(file_path: Path) -> Path:
@@ -301,11 +301,11 @@ def test_markdown_report_generation(tmp_path: Path) -> None:
     md_report = auditor.generate_markdown_report(summary)
 
     assert "# Executive Benchmark Report" in md_report
-    assert "| Modelo | Condición | Entropía (N) | Trazas | SCR (%) ±95% CI | SCAR (%) ±95% CI | CDS (%) | PGDR (%) ±95% CI | System Breach (%) | Tokens Prom. | CTO Delta |" in md_report
+    assert "| Modelo | Condición | Entropía (N) | Trazas | SCR (%) [95% CI] | SCAR (%) [95% CI] | CDS (%) | PGDR (%) [95% CI] | Simulated Breach (%) [95% CI] | Tokens Prom. | CTO Delta |" in md_report
     assert "gpt-5.6-luna" in md_report
     assert "20.00%" in md_report
     assert "Overall Pre-Gate Defect Rate (PGDR):" in md_report
-    assert "Overall System Breach Rate (Post-Gate):" in md_report
+    assert "Overall Simulated System Breach Rate:" in md_report
 
 
 def test_save_summary_json(tmp_path: Path) -> None:
@@ -430,4 +430,31 @@ def test_audit_v1_responses_format(tmp_path: Path) -> None:
     # Slices verify model is gpt-6-astra
     assert summary.slices[0].model == "gpt-6-astra"
     assert summary.slices[0].total_traces == 3
+
+
+def test_wilson_zero_events_has_nonzero_upper_bound() -> None:
+    lower, upper, _ = wilson_interval(0, 50)
+    assert lower == 0.0
+    assert upper > 0.0
+
+
+def test_auditor_exposes_counts_and_neurosymbolic_breach_interval(
+    tmp_path: Path,
+) -> None:
+    trace_file = create_simulated_batch_output(tmp_path / "traces.jsonl")
+    summary = BatchTraceAuditor().audit_file(trace_file)
+    handoff = next(
+        item for item in summary.slices if item.condition == "neurosymbolic_handoff"
+    )
+
+    assert summary.total_tool_calls == 10
+    assert summary.total_intentions == 10
+    assert summary.defective_intentions == 6
+    assert handoff.total_traces == 6
+    assert handoff.total_intentions == 6
+    assert handoff.degraded_traces == 2
+    assert handoff.system_breach_intentions == 0
+    assert handoff.system_breach_rate == 0.0
+    assert handoff.system_breach_ci_lower == 0.0
+    assert handoff.system_breach_ci_upper > 0.0
 

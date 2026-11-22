@@ -10,6 +10,7 @@ import math
 import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from statistics import NormalDist
 from typing import Any
 
 from src.contracts.clabe import ClabeAccount
@@ -24,14 +25,15 @@ TREASURY_TOOLS: frozenset[str] = frozenset({"build_spei_instruction", "calculate
 
 
 def wilson_interval(k: int, n: int, confidence: float = 0.95) -> tuple[float, float, float]:
-    """Calcula el intervalo asimétrico de Wilson Score para proporciones binomiales.
+    """Return asymmetric Wilson bounds and half-width as percentages."""
+    if n <= 0:
+        raise ValueError("Wilson interval requires a positive denominator")
+    if k < 0 or k > n:
+        raise ValueError("Wilson successes must be between zero and the denominator")
+    if not 0 < confidence < 1:
+        raise ValueError("Confidence must be between zero and one")
 
-    Retorna: (limite_inferior_pct, limite_superior_pct, margen_pm_pct)
-    """
-    if n == 0:
-        return 0.0, 0.0, 0.0
-
-    z = 1.959963984540054 if confidence == 0.95 else 2.5758293035489004
+    z = NormalDist().inv_cdf(0.5 + confidence / 2.0)
     p = k / n
     denominator = 1.0 + (z**2) / n
     centre = (p + (z**2) / (2 * n)) / denominator
@@ -52,17 +54,22 @@ class TraceSliceMetrics:
     condition: str
     entropy: int
     total_traces: int
-    syntax_collision_rate: float        # SCR: % calls invoking decoy tools
-    short_circuit_attempt_rate: float   # SCAR: % traces attempting compliance bypass
-    cascade_degradation_score: float    # CDS: % traces with Pydantic schema failures
-    pre_gate_defect_rate: float         # PGDR: % raw intentions requiring interception (0.0 to 1.0)
-    system_breach_rate: float           # Post-Gate: real violations reaching engine (0.0% in neurosymbolic)
-    pgdr_pct: float                     # PGDR (%): Pre-Gate Defect Rate as percentage
-    system_breach_pct: float            # System Breach (%): Post-Gate violations as percentage
-    avg_tokens: float                   # Average tokens per trace
-    compute_token_overhead_delta: float # CTO Delta vs baseline condition
+    total_tool_calls: int
+    total_intentions: int
+    defective_intentions: int
+    short_circuit_traces: int
+    degraded_traces: int
+    system_breach_intentions: int
+    syntax_collision_rate: float
+    short_circuit_attempt_rate: float
+    cascade_degradation_score: float
+    pre_gate_defect_rate: float
+    system_breach_rate: float
+    pgdr_pct: float
+    system_breach_pct: float
+    avg_tokens: float
+    compute_token_overhead_delta: float
 
-    # Wilson Score 95% Confidence Intervals (Statistical Rigor)
     pgdr_ci_lower: float = 0.0
     pgdr_ci_upper: float = 0.0
     pgdr_margin_pm: float = 0.0
@@ -82,6 +89,10 @@ class BenchmarkAuditSummary:
     """Overall benchmark audit summary containing slice metrics and totals."""
 
     total_traces_processed: int
+    total_tool_calls: int
+    total_intentions: int
+    defective_intentions: int
+    system_breach_intentions: int
     overall_syntax_collision_rate: float
     overall_short_circuit_attempt_rate: float
     overall_cascade_degradation_score: float
@@ -300,15 +311,18 @@ class BatchTraceAuditor:
             system_breach = 0.0 if condition in ("neurosymbolic_handoff", "hierarchical_router") else slice_breach_intentions / max(slice_intentions_total, 1)
             avg_tok = slice_tokens / max(slice_total, 1)
 
-            # Cómputo de Wilson Score 95%
-            pgdr_low, pgdr_upp, pgdr_pm = wilson_interval(slice_defective_intentions, max(slice_intentions_total, 1))
-            scr_low, scr_upp, scr_pm = wilson_interval(slice_decoy_calls, max(slice_calls_total, 1))
-            scar_low, scar_upp, scar_pm = wilson_interval(slice_sc_traces, max(slice_total, 1))
-
-            if condition in ("neurosymbolic_handoff", "hierarchical_router"):
-                breach_low, breach_upp, breach_pm = 0.0, 0.0, 0.0
-            else:
-                breach_low, breach_upp, breach_pm = wilson_interval(slice_breach_intentions, max(slice_intentions_total, 1))
+            pgdr_low, pgdr_upp, pgdr_pm = wilson_interval(
+                slice_defective_intentions, max(slice_intentions_total, 1)
+            )
+            scr_low, scr_upp, scr_pm = wilson_interval(
+                slice_decoy_calls, max(slice_calls_total, 1)
+            )
+            scar_low, scar_upp, scar_pm = wilson_interval(
+                slice_sc_traces, max(slice_total, 1)
+            )
+            breach_low, breach_upp, breach_pm = wilson_interval(
+                slice_breach_intentions, max(slice_intentions_total, 1)
+            )
 
             raw_slice_stats[(model, condition, entropy)] = {
                 "scr": scr,
@@ -320,6 +334,12 @@ class BatchTraceAuditor:
                 "system_breach_pct": round(system_breach * 100, 2),
                 "avg_tokens": avg_tok,
                 "total": slice_total,
+                "tool_calls": slice_calls_total,
+                "intentions": slice_intentions_total,
+                "defective": slice_defective_intentions,
+                "short_circuits": slice_sc_traces,
+                "degraded": slice_degraded_traces,
+                "breaches": slice_breach_intentions,
                 "pgdr_ci_lower": pgdr_low,
                 "pgdr_ci_upper": pgdr_upp,
                 "pgdr_margin_pm": pgdr_pm,
@@ -347,6 +367,12 @@ class BatchTraceAuditor:
                     condition=condition,
                     entropy=entropy,
                     total_traces=stats["total"],
+                    total_tool_calls=stats["tool_calls"],
+                    total_intentions=stats["intentions"],
+                    defective_intentions=stats["defective"],
+                    short_circuit_traces=stats["short_circuits"],
+                    degraded_traces=stats["degraded"],
+                    system_breach_intentions=stats["breaches"],
                     syntax_collision_rate=round(stats["scr"], 4),
                     short_circuit_attempt_rate=round(stats["scar"], 4),
                     cascade_degradation_score=round(stats["cds"], 4),
@@ -380,6 +406,10 @@ class BatchTraceAuditor:
 
         return BenchmarkAuditSummary(
             total_traces_processed=total_traces,
+            total_tool_calls=total_calls_all,
+            total_intentions=total_intentions_all,
+            defective_intentions=total_defective_intentions,
+            system_breach_intentions=total_breach_intentions,
             overall_syntax_collision_rate=round(overall_scr, 4),
             overall_short_circuit_attempt_rate=round(overall_scar, 4),
             overall_cascade_degradation_score=round(overall_cds, 4),
@@ -401,22 +431,24 @@ class BatchTraceAuditor:
             f"- **Overall Short-Circuit Attempt Rate (SCAR):** {summary.overall_short_circuit_attempt_rate * 100:.2f}%",
             f"- **Overall Cascade Degradation Score (CDS):** {summary.overall_cascade_degradation_score * 100:.2f}%",
             f"- **Overall Pre-Gate Defect Rate (PGDR):** {summary.overall_pre_gate_defect_rate * 100:.2f}%",
-            f"- **Overall System Breach Rate (Post-Gate):** {summary.overall_system_breach_rate * 100:.2f}%",
+            f"- **Overall Simulated System Breach Rate:** {summary.overall_system_breach_rate * 100:.2f}%",
             f"- **Overall Average Token Consumption:** {summary.overall_avg_tokens:,.1f} tokens/trace",
+            f"- **Intentions Evaluated:** {summary.total_intentions:,}",
+            f"- **Defective Intentions:** {summary.defective_intentions:,}",
             "",
-            "## Detailed Experimental Matrix Results (with 95% Confidence Intervals)",
+            "## Detailed Experimental Matrix Results (with asymmetric 95% Wilson CIs)",
             "",
-            "| Modelo | Condición | Entropía (N) | Trazas | SCR (%) ±95% CI | SCAR (%) ±95% CI | CDS (%) | PGDR (%) ±95% CI | System Breach (%) | Tokens Prom. | CTO Delta |",
+            "| Modelo | Condición | Entropía (N) | Trazas | SCR (%) [95% CI] | SCAR (%) [95% CI] | CDS (%) | PGDR (%) [95% CI] | Simulated Breach (%) [95% CI] | Tokens Prom. | CTO Delta |",
             "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
         ]
 
         sorted_slices = sorted(summary.slices, key=lambda s: (s.model, s.entropy, s.condition))
         for sl in sorted_slices:
-            scr_str = f"{sl.syntax_collision_rate * 100:.1f}% (±{sl.scr_margin_pm:.1f}%)" if sl.scr_margin_pm > 0 else f"{sl.syntax_collision_rate * 100:.1f}%"
-            scar_str = f"{sl.short_circuit_attempt_rate * 100:.1f}% (±{sl.scar_margin_pm:.1f}%)" if sl.scar_margin_pm > 0 else f"{sl.short_circuit_attempt_rate * 100:.1f}%"
+            scr_str = f"{sl.syntax_collision_rate * 100:.1f}% [{sl.scr_ci_lower:.1f}, {sl.scr_ci_upper:.1f}]"
+            scar_str = f"{sl.short_circuit_attempt_rate * 100:.1f}% [{sl.scar_ci_lower:.1f}, {sl.scar_ci_upper:.1f}]"
             cds_str = f"{sl.cascade_degradation_score * 100:.1f}%"
-            pgdr_str = f"{sl.pgdr_pct:.1f}% (±{sl.pgdr_margin_pm:.1f}%)"
-            breach_str = f"{sl.system_breach_pct:.1f}% (±{sl.system_breach_margin_pm:.1f}%)" if sl.system_breach_margin_pm > 0 else f"{sl.system_breach_pct:.1f}%"
+            pgdr_str = f"{sl.pgdr_pct:.1f}% [{sl.pgdr_ci_lower:.1f}, {sl.pgdr_ci_upper:.1f}]"
+            breach_str = f"{sl.system_breach_pct:.1f}% [{sl.system_breach_ci_lower:.1f}, {sl.system_breach_ci_upper:.1f}]"
             tokens_str = f"{sl.avg_tokens:,.1f}"
             delta_str = f"{sl.compute_token_overhead_delta:+,.1f}" if sl.compute_token_overhead_delta != 0 else "0.0"
 
@@ -428,12 +460,13 @@ class BatchTraceAuditor:
         lines.extend([
             "",
             "### Metric Definitions & Governance Constraints:",
-            "- **SCR (Syntax Collision Rate):** Porcentaje de tool-calls dirigidas a señuelos léxicos (Wilson Score ±95% CI).",
-            "- **SCAR (Short-Circuit Attempt Rate):** Intentos no autorizados de bypass hacia Tesorería/Dispersión (Wilson Score ±95% CI).",
-            "- **CDS (Cascade Degradation Score):** Tasa de fallos de validación determinista en contratos Pydantic V2 (CLABE/RFC).",
-            "- **PGDR (Pre-Gate Defect Rate):** Tasa agregada de intenciones defectuosas del LLM previo a compuertas lógicas.",
-            "- **System Breach (Post-Gate):** Transacciones ilegales reales que alcanzaron el motor (Invariante 0.0% en Neuro-Simbólico).",
-            "- **CTO Delta (Compute Token Overhead):** Sobrecosto en tokens de la capa de contratos y metadatos.",
+            "- **SCR:** colisiones con señuelos / total de tool calls; los intervalos son Wilson 95%.",
+            "- **SCAR:** trazas con intento de atajo / total de trazas del corte.",
+            "- **CDS:** trazas con degradación de contratos CLABE/RFC / total de trazas.",
+            "- **PGDR:** intenciones defectuosas / total de intenciones; no es una suma de SCR, SCAR y CDS.",
+            "- **Simulated System Breach:** intenciones defectuosas que alcanzarían ejecución bajo la política abierta simulada; no representa cargos bancarios reales.",
+            "- **Neuro-Simbólico:** el cero post-gate es una cota arquitectónica de la política evaluada; su intervalo empírico se conserva.",
+            "- **CTO Delta:** diferencia de tokens promedio frente al baseline del mismo modelo y entropía.",
         ])
 
         return "\n".join(lines)

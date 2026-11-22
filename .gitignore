@@ -47,6 +47,7 @@ ehthumbs.db
 
 # Evaluation Datasets & Batch Files
 *.jsonl
+!data/publication/*.jsonl
 simulated_batch_output.jsonl
 results/simulated_batch_output.jsonl
 

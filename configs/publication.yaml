@@ -1,0 +1,38 @@
+publication:
+  model_name: "gpt-6-astra"
+  seed: 42
+  alpha: 0.01
+  bootstrap_resamples: 10000
+  anchoring_threshold_sd: 0.10
+  figure_sample_size: 900
+  operational:
+    input_patterns:
+      - "results/real_batch_1200.jsonl"
+    summary: "results/benchmark_summary_1200.json"
+    report: "results/operational_benchmark_report_1200.md"
+    figures_dir: "results/figures"
+  causal:
+    summary: "results/causal_benchmark_summary_4950.json"
+    report: "results/causal_benchmark_report_4950.md"
+    significance: "results/causal_significance_summary.json"
+    figures_dir: "results/figures"
+    datasets:
+      - name: "stratified"
+        output_patterns:
+          - "results/output_causal_stratified_batch_gpt-6-astra_part*.jsonl"
+        ground_truth_patterns:
+          - "data/fixtures/causal_stratified_ground_truth_part*.jsonl"
+        scenario_key_fields: ["master_id", "variation_id"]
+        records: "data/publication/causal_records_stratified.jsonl"
+      - name: "live_5k"
+        output_patterns:
+          - "results/output_causal_live_5k_batch_gpt-6-astra_part*.jsonl"
+        ground_truth_patterns:
+          - "data/fixtures/causal_live_5k_ground_truth_part*.jsonl"
+        scenario_key_fields: ["dag_id"]
+        records: "data/publication/causal_records_live_5k.jsonl"
+  paper:
+    template: "paper/manuscript.template.md"
+    output: "paper/manuscript.md"
+    tables_dir: "paper/tables"
+  manifest: "results/publication_manifest.json"

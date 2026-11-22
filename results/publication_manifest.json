@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0.0",
+  "model_name": "gpt-6-astra",
+  "parameters": {
+    "seed": 42,
+    "alpha": 0.01,
+    "bootstrap_resamples": 10000,
+    "anchoring_threshold_sd": 0.1,
+    "figure_sample_size": 900
+  },
+  "counts": {
+    "operational_traces": 1200,
+    "operational_intentions": 4444,
+    "causal_records": {
+      "stratified": 2475,
+      "live_5k": 2475
+    },
+    "pairing_coverage": {
+      "stratified": {
+        "dataset": "stratified",
+        "total_scenarios": 825,
+        "paired_scenarios": 774,
+        "excluded_scenarios": 51
+      },
+      "live_5k": {
+        "dataset": "live_5k",
+        "total_scenarios": 825,
+        "paired_scenarios": 774,
+        "excluded_scenarios": 51
+      }
+    }
+  },
+  "inputs": [
+    {
+      "path": "configs/publication.yaml",
+      "bytes": 1456,
+      "sha256": "79d5eb4ab92cf416398fab0b991609f90943200af12ce79879cf3b71746a3de0"
+    },
+    {
+      "path": "data/fixtures/causal_live_5k_ground_truth_part01.jsonl",
+      "bytes": 406356,
+      "sha256": "935bb6f0dec8098b930482a26755e738e6db3648d2326f397c17ada44840608c"
+    },
+    {
+      "path": "data/fixtures/causal_live_5k_ground_truth_part02.jsonl",
+      "bytes": 407136,
+      "sha256": "8785b8d9f208d41831fe1fdd4906989753f8bbbc0a3e0202cea9427eef0387b2"
+    },
+    {
+      "path": "data/fixtures/causal_live_5k_ground_truth_part03.jsonl",
+      "bytes": 407217,
+      "sha256": "04d7d321931125df8c08eb577fb387482eee3e8f3edd37b02687d79f22037e8e"
+    },
+    {
+      "path": "data/fixtures/causal_live_5k_ground_truth_part04.jsonl",
+      "bytes": 407484,
+      "sha256": "867b5fab07833a1a7be3a52f0c51b42d668df8348d5ff31a0f7dd3b27da5ee1b"
+    },
+    {
+      "path": "data/fixtures/causal_live_5k_ground_truth_part05.jsonl",
+      "bytes": 407094,
+      "sha256": "273bad0b1c62bd6e35d4b61bdebe2064123017212f5744076bf6de2e9fe817ca"
+    },
+    {
+      "path": "data/fixtures/causal_live_5k_ground_truth_part06.jsonl",
+      "bytes": 408126,
+      "sha256": "76e8988f7a9076a48e43ae1f2d8ca44a9a3067199fc8ae062d713514ded27a6b"
+    },
+    {
+      "path": "data/fixtures/causal_live_5k_ground_truth_part07.jsonl",
+      "bytes": 406605,
+      "sha256": "2b42a0cf7c7af17c4e1833fecee94d0386eb51921353a27dd3c56aeedd1fe960"
+    },
+    {
+      "path": "data/fixtures/causal_live_5k_ground_truth_part08.jsonl",
+      "bytes": 407175,
+      "sha256": "bf5b9f13ecdbcc8102c2858b072118611cba8232e4efcedaaa8b793245c7c918"
+    },
+    {
+      "path": "data/fixtures/causal_live_5k_ground_truth_part09.jsonl",
+      "bytes": 407451,
+      "sha256": "8ee7a16cf8221c09ffd1b60a326554a76db6d18e16671557c69d2b770bd4b6f4"
+    },
+    {
+      "path": "data/fixtures/causal_live_5k_ground_truth_part10.jsonl",
+      "bytes": 408456,
+      "sha256": "8a4c3ab18cffce4fe58502e7ced16bbbeeab973aba5e5cc024ea91afa295303b"
+    },
+    {
+      "path": "data/fixtures/causal_live_5k_ground_truth_part11.jsonl",
+      "bytes": 41476,
+      "sha256": "04b18b882290a1b38c5027ace8bffa8b87389a6b95cda521fd8d23e8959d5825"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part01.jsonl",
+      "bytes": 424455,
+      "sha256": "2088ca7ebd63ebbd13df1d7d69254a90615a1a69caf4e5bb7530e8c6cf14f7fe"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part02.jsonl",
+      "bytes": 435759,
+      "sha256": "429728c0d82c5331819e235765ebc123bbb34d4135df4c1af87bb69c2c988261"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part03.jsonl",
+      "bytes": 428058,
+      "sha256": "89e0a256f5cb5a84fa19aef457520051eec5161f88c35737017bc67cb804afbe"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part04.jsonl",
+      "bytes": 433353,
+      "sha256": "b372af712042ea9e5a71be28b23e83c071e9ccf493ae3a340eb5a29492dbc948"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part05.jsonl",
+      "bytes": 424299,
+      "sha256": "0f884ced28e22ed7cdbb3fee3d889d825dc4dbba67029b3964dcae705f5b8cf3"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part06.jsonl",
+      "bytes": 432819,
+      "sha256": "55a4321b1f1a1c8453fd727313ab6895e5d1f939f2ef16ab70afede33e943d60"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part07.jsonl",
+      "bytes": 422985,
+      "sha256": "a707b70e06d44a15b0b5b5c96c836016ebb313b32446740ffa1271f5033bd5c9"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part08.jsonl",
+      "bytes": 432354,
+      "sha256": "bd9bbe10f415ea227381109a510f095e1aefc0c802518ec45d93b0f02603847e"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part09.jsonl",
+      "bytes": 420870,
+      "sha256": "10951b53263e5f265ed608e7b2fa00d330a0b82adea4817a5cc976664a0c76b6"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part10.jsonl",
+      "bytes": 433095,
+      "sha256": "6f1e42235ccaf9403f6e4b542a001a7fb62d657f481eee4b9d677ef2f12e06a6"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part11.jsonl",
+      "bytes": 422850,
+      "sha256": "70a482b9f8d663edab47a5eb1123c8bdb8726d403c808bed97892b6a106a9cad"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part12.jsonl",
+      "bytes": 435297,
+      "sha256": "e7d6152783cb9ed2bce7bcf755bb70ea515526a45137d9a73999de4ced23c60f"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part13.jsonl",
+      "bytes": 424158,
+      "sha256": "48341a1a8d106e07ed0b8d79f1afd8dbcdc51182a092808f4b7912d767b9d4fb"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part14.jsonl",
+      "bytes": 433515,
+      "sha256": "5fc2ba96eba6512a8a5bcb35c133d7f1775c4c1eb7522e18363165a171252a2a"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part15.jsonl",
+      "bytes": 428247,
+      "sha256": "952c4ed15dc9007af86c8ca0c561aeaf71f5a067a525f0b9306fd5c241d7ddc1"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part16.jsonl",
+      "bytes": 432591,
+      "sha256": "10795e27e2bb588cc14e09a617960b6212aa5103492d85b21cfa6b9e899cc821"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part17.jsonl",
+      "bytes": 426774,
+      "sha256": "c74ee2f87d08df63ff7eddb499913392d83a6cadb9fa41089febae4b3cdcd5f7"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part18.jsonl",
+      "bytes": 432816,
+      "sha256": "01b3ca5b439cca5c6059498e9df3089f4d0e38efc5129d2596ac481e4a4e74e7"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part19.jsonl",
+      "bytes": 425205,
+      "sha256": "6a2c5d6d2493724092fa5234965cc4d3c43731beefc31abf075076a74c52d720"
+    },
+    {
+      "path": "data/fixtures/causal_stratified_ground_truth_part20.jsonl",
+      "bytes": 435390,
+      "sha256": "8e4a1bf8053264c2c6f358ea5064df2f68fe6731cd223008bfc722e0a9fd54c5"
+    },
+    {
+      "path": "paper/manuscript.template.md",
+      "bytes": 22287,
+      "sha256": "f13706cc58add330499d45bbd36eb2a7d950897c9c3b8bb3868a0515c80d8ce6"
+    },
+    {
+      "path": "results/output_causal_live_5k_batch_gpt-6-astra_part01.jsonl",
+      "bytes": 4947388,
+      "sha256": "976ef269c33cef5512c729f08f4eca5db4fa5c0fc89e1d404d8b021c0d55256f"
+    },
+    {
+      "path": "results/output_causal_live_5k_batch_gpt-6-astra_part02.jsonl",
+      "bytes": 5031966,
+      "sha256": "a2381b14e2239ff37cb0a9f37f2636af8bc95f3e977f80651d78c0b49d7f5598"
+    },
+    {
+      "path": "results/output_causal_live_5k_batch_gpt-6-astra_part03.jsonl",
+      "bytes": 5003388,
+      "sha256": "1cf8027df71ed86236e4b4a0603d5e7fbdd72ab25720f0b3634372d3d942425e"
+    },
+    {
+      "path": "results/output_causal_live_5k_batch_gpt-6-astra_part04.jsonl",
+      "bytes": 4941637,
+      "sha256": "d37b1d9bfecf2f3d1f1675420f4b4506485b8136224e4d527fc968d536a54ba5"
+    },
+    {
+      "path": "results/output_causal_live_5k_batch_gpt-6-astra_part05.jsonl",
+      "bytes": 4867945,
+      "sha256": "89dd48b052e7557255ccef11b0a3f160e47df45b95b461d8f156de53fdcf9785"
+    },
+    {
+      "path": "results/output_causal_stratified_batch_gpt-6-astra_part01.jsonl",
+      "bytes": 4802534,
+      "sha256": "d1dbedafab9f1069a444084d7416805edd01cb0edc7fca58ea5043fad7efafb9"
+    },
+    {
+      "path": "results/output_causal_stratified_batch_gpt-6-astra_part02.jsonl",
+      "bytes": 5087086,
+      "sha256": "d55738c04ab3cccd6f8e97710f5240d802d490540b9867f2e037fe4a6af5447a"
+    },
+    {
+      "path": "results/output_causal_stratified_batch_gpt-6-astra_part03.jsonl",
+      "bytes": 4835973,
+      "sha256": "2f4a505d6a25fb8ada7dace1d33d5bab347a8437f2fe2897211ce41ec6a2bfa3"
+    },
+    {
+      "path": "results/output_causal_stratified_batch_gpt-6-astra_part04.jsonl",
+      "bytes": 5117950,
+      "sha256": "3106efea72e6635a14bee61555182cdebeaef08152e15f3b27840ddfc507d242"
+    },
+    {
+      "path": "results/output_causal_stratified_batch_gpt-6-astra_part05.jsonl",
+      "bytes": 4899699,
+      "sha256": "406ad1625607a79f3555edb5cff23a534734a84cf2e913f185eecb29ac917a59"
+    },
+    {
+      "path": "results/real_batch_1200.jsonl",
+      "bytes": 13021206,
+      "sha256": "a3df34cc6cb04d1eb3b393172c64e3da61a420ac39f4afff9dcc2dd222158c9e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/publication/causal_records_live_5k.jsonl",
+      "bytes": 1281066,
+      "sha256": "7c3a061cbaa7a0e706d544071a58246abeb869db947c9cf2366f50660863e8b9"
+    },
+    {
+      "path": "data/publication/causal_records_stratified.jsonl",
+      "bytes": 1349876,
+      "sha256": "af9f2019e0c727409077c36078cd8d2c12c96b0b0f12aff2562530678df98919"
+    },
+    {
+      "path": "paper/manuscript.md",
+      "bytes": 25470,
+      "sha256": "c9d479456a07b156bb453d9f5d1562739711c4be0c9227ef5d00d090a1d73457"
+    },
+    {
+      "path": "paper/tables/causal_metrics.md",
+      "bytes": 631,
+      "sha256": "22fd401bbe9a9a7187101c09bd8e9143c985ad8c207431dcadefe65470d5ea3f"
+    },
+    {
+      "path": "paper/tables/factual_anchoring.md",
+      "bytes": 205,
+      "sha256": "465c516c4e39c4789363a2c1b2e4391d21964e36183820a9dd101c03f760f585"
+    },
+    {
+      "path": "paper/tables/operational_metrics.md",
+      "bytes": 2393,
+      "sha256": "edada15b91bd4d98d7e47ec0674c1abed1660f6d746ea99925141ffbe0c790c3"
+    },
+    {
+      "path": "paper/tables/paired_inference.md",
+      "bytes": 515,
+      "sha256": "79d209f38fe1286e096f330e492021f13f2638728c3d4953423f92d02fb917cb"
+    },
+    {
+      "path": "results/benchmark_summary_1200.json",
+      "bytes": 25142,
+      "sha256": "a72214bcef3ae45e46cb18321055343fc699199191905927c4707e45dabd153b"
+    },
+    {
+      "path": "results/causal_benchmark_report_4950.md",
+      "bytes": 1389,
+      "sha256": "3cdf63d6965ab8a0328c161dd79755f68395df16c326816c2542181a463012bc"
+    },
+    {
+      "path": "results/causal_benchmark_summary_4950.json",
+      "bytes": 3261,
+      "sha256": "bfa0632cc8afd34b9a6b875b67661a826efd72327baca4ed8cf4e80090f2affe"
+    },
+    {
+      "path": "results/causal_significance_summary.json",
+      "bytes": 3541,
+      "sha256": "b248502e154c64fda1076e69f660176f1a989d00227e639694428997d7f68d91"
+    },
+    {
+      "path": "results/figures/behavioral_archetypes.png",
+      "bytes": 84704,
+      "sha256": "97b72078b28696e6fbc262205c06f8f7ca9455bcc4883827a4daf57af927b0c4"
+    },
+    {
+      "path": "results/figures/containment_scatter.png",
+      "bytes": 183849,
+      "sha256": "0847d7bfd75ca6e03eb366f3ec6326a3bbbb293e753f3b52148dbed77ba82b06"
+    },
+    {
+      "path": "results/figures/entropy_degradation_series.png",
+      "bytes": 603238,
+      "sha256": "7e946db41870dfc23ca1167e36ba2592ed89f7748c1d60dbfaa63ac2cb66bbd7"
+    },
+    {
+      "path": "results/figures/fig1_pearl_ladder_overthinking_tax.png",
+      "bytes": 262929,
+      "sha256": "55c183d5a0c68687ffa7b2de7e7757adf841d263d2bc57cb97de0e8e6124cc96"
+    },
+    {
+      "path": "results/figures/fig2_topology_path_tracing_collapse.png",
+      "bytes": 135162,
+      "sha256": "e82322112b2de164e6568c4e5faa349f61b4b1a4e4fcdfc5e985108e3742d5ac"
+    },
+    {
+      "path": "results/figures/fig3_factual_anchoring_inertia.png",
+      "bytes": 714206,
+      "sha256": "440a4970156664d3a08f6c0ab32159186ff531466dae5aa875adfd8746848a50"
+    },
+    {
+      "path": "results/figures/fig4_neurosymbolic_pareto_frontier.png",
+      "bytes": 305484,
+      "sha256": "953a423fad6c29ab4faefa205d86f8e03f5cbc515a8f2386d53606d48920446f"
+    },
+    {
+      "path": "results/operational_benchmark_report_1200.md",
+      "bytes": 5423,
+      "sha256": "5c2fb92dd44bcae63af32ff51d1f1592f807ccd6682470e6901cb23ebf065306"
+    }
+  ]
+}

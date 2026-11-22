@@ -82,7 +82,7 @@ wc -l results/output_*.jsonl
 ---
 
 ## Paso 6: Auditoría Cuantitativa y Extracción de Métricas
-Ejecuta el auditor sobre los archivos descargados para calcular **PGDR** (Pre-Gate Defect Rate), confirmar el **0.0%** de brechas en el sistema (**System Breach**) y evaluar **SCR**, **SCAR**, **CDS** y **CTO**:
+Ejecuta el auditor sobre los archivos descargados para calcular **PGDR**, **SCR**, **SCAR**, **CDS**, **CTO** y la tasa de brecha **simulada** por la política de ejecución. No representa operaciones bancarias reales; el cero neuro-simbólico es una cota arquitectónica por construcción.
 
 ```bash
 # Opción A: Paso directo de múltiples archivos o comodín glob
@@ -92,3 +92,17 @@ python src/eval/trace_auditor.py results/output_*.jsonl --output results/benchma
 cat results/output_*.jsonl > results/consolidated_traces.jsonl
 python src/eval/trace_auditor.py results/consolidated_traces.jsonl --output results/benchmark_summary.json
 ```
+
+---
+
+## Reproducción del paquete científico
+
+Una vez disponibles las trazas y ground truths declarados en `configs/publication.yaml`, ejecuta:
+
+```bash
+python -m src.eval.publication_pipeline --config configs/publication.yaml
+```
+
+Este comando regenera métricas operacionales y causales, análisis pareado, siete figuras, tablas, manuscrito y manifiesto SHA-256. No requiere credenciales ni nuevas llamadas a modelos.
+
+Consulta `paper/README.md` para la checklist científica y de distribución antes de una publicación.
