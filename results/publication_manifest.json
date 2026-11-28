@@ -193,8 +193,8 @@
     },
     {
       "path": "paper/manuscript.template.md",
-      "bytes": 22287,
-      "sha256": "f13706cc58add330499d45bbd36eb2a7d950897c9c3b8bb3868a0515c80d8ce6"
+      "bytes": 23199,
+      "sha256": "5ff3975546f473d4feeed1d0b427c3850b59bbc24b830c9629565dd33bd5be77"
     },
     {
       "path": "results/output_causal_live_5k_batch_gpt-6-astra_part01.jsonl",
@@ -265,8 +265,8 @@
     },
     {
       "path": "paper/manuscript.md",
-      "bytes": 25470,
-      "sha256": "c9d479456a07b156bb453d9f5d1562739711c4be0c9227ef5d00d090a1d73457"
+      "bytes": 26382,
+      "sha256": "e2c0e9415b0479ee421ddf59d563e52a6a66916b15bbc694ad05bcf359d3fc84"
     },
     {
       "path": "paper/tables/causal_metrics.md",

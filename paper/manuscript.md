@@ -2,8 +2,11 @@
 
 **Evidence from synthetic operational and counterfactual benchmarks**
 
-Anonymous Authors
-Status: venue-neutral manuscript for technical review; not submitted.
+**José Antonio Mancilla Chatu**
+Banorte
+Corresponding author: jose.mancilla.chatu@banorte.com
+
+Status: venue-neutral manuscript for technical review; not submitted. The author list remains open to additional confirmed contributors before any submission.
 
 ## Abstract
 
@@ -252,6 +255,14 @@ The manuscript and its four tables are rendered from these artifacts. Provider r
 ## 9. Conclusion
 
 Financial-agent evaluation should separate proposal quality, numerical reasoning, and authorization to produce effects. In our synthetic operational snapshot, defective intentions remain common under lexical saturation, while deterministic gating defines a zero post-gate boundary by construction. In the causal snapshot, counterfactual numerical recovery is weaker than directional interventional classification, and high reasoning effort does not reliably improve it. The strongest defensible conclusion is therefore architectural and methodological: use models for interpretation, but use explicit deterministic controls and auditable statistical evaluation for regulated execution.
+
+## Declarations
+
+**Competing interests.** The author is affiliated with Banorte. The views expressed in this manuscript do not necessarily represent those of Banorte. The study uses synthetic data only and does not claim institutional validation, production deployment, or endorsement by Banorte.
+
+**Data and code availability.** The manuscript, canonical records, analysis code, figures, and reproduction instructions are publicly available at https://github.com/jtmancilla/eval-harness/tree/feat/causal-inference.
+
+**Author list and institutional review.** Additional contributors and their contributions will be confirmed before submission. Any institutional approvals required for public dissemination or submission must also be confirmed.
 
 ## References
 
